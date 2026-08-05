@@ -1,0 +1,17 @@
+#pragma once
+#include "ring_utils.hpp"
+#include "types.hpp"
+
+class Evaluator {
+public:
+    Evaluator(CKKSParams& params, const PolyPair &eval_key);
+    Ciphertext Add(const Ciphertext& a, const Ciphertext& b) const;
+    Ciphertext Mult(const Ciphertext &a, const Ciphertext &b) const;
+    Ciphertext Rescale(const Ciphertext& a, int level) const;
+    Ciphertext Rescale(const Ciphertext& a) const;
+
+private:
+    CKKSParams& params_;
+    PolyPair eval_key_;
+    RingUtils ring_utils_;
+};

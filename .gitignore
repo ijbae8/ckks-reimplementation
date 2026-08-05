@@ -1,0 +1,6 @@
+/build/
+/build-ninja/
+/cmake-build-debug/
+/cmake-build-release/
+/NTL/
+/.idea/
