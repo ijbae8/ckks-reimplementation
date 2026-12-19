@@ -29,3 +29,7 @@ add_executable(main src/main.cpp src/tests/power_2_test.hpp
         src/tests/utils.hpp)
 
 target_link_libraries(main PRIVATE ckks)
+
+add_compile_options(
+    $<$<CONFIG:Release>:-march=native>
+)
