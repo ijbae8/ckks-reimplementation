@@ -8,9 +8,10 @@ Implemented
 Tests run
  - $x^{16}$ by repeated squaring/rescaling: precision per level, total elapsed/amortized time
     - 13.61/12.61/11.61/10.61/9.62 bit precision per level
-    - total 2184.64ms, 0.5333ms/slot
+    - total 2077.76ms, 0.507ms/slot
  - $e^x$ by Paterson-Stockmeyer method: total elapsed/amotized time
-    - total 3093.27ms, 0.7552ms/slot
+    - 12.51 bit precision
+    - total 2524.97ms, 0.616ms/slot
 
- - $N=8192$, scale $\log p = 30$, base modulus $\log q = 35$, auxillary modulus $\log P = 135$, intial ciphertext level $L = 4$
+ - $N=8192$, scale $\log p = 30$, base modulus $\log q = 35$, auxillary modulus $\log P = 155$, intial ciphertext level $L = 4$
  - single thread on 2.2GHz processor.

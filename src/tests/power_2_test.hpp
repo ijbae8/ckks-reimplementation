@@ -39,7 +39,7 @@ inline void Power2Test(CKKSParams& params, RNG& rng) {
             diff[i] = result[i] - z[i];
         }
         const double precision_bits = -std::log2(InfNorm(diff));
-        std::cout << "Level " << level << " Precision Bits: " << precision_bits << '\n';
+        std::cout << "Power 2 Test Level " << level << " Precision Bits: " << precision_bits << '\n';
 
         if (ct.level <= 0) {
             break;

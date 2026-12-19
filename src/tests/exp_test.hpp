@@ -42,12 +42,12 @@ inline void ExpTest(CKKSParams& params, RNG& rng) {
     a = evaluator.Add(a, evaluator.Rescale(evaluator.MultConst(ct3, evaluator.EncodeConst(1.0/6))));
 
     auto b = evaluator.Rescale(evaluator.MultConst(ct, evaluator.EncodeConst(1.0/120)));
-    b = evaluator.AddConst(ct, evaluator.EncodeConst(1.0/24));
+    b = evaluator.AddConst(b, evaluator.EncodeConst(1.0/24));
     b = evaluator.Add(b, evaluator.Rescale(evaluator.MultConst(ct2, evaluator.EncodeConst(1.0/720))));
     b = evaluator.Add(b, evaluator.Rescale(evaluator.MultConst(ct3, evaluator.EncodeConst(1.0/5040))));
     b = evaluator.Rescale(evaluator.Mult(b, ct4));
 
-    auto c = evaluator.Rescale(evaluator.MultConst(ct8, evaluator.EncodeConst(1.0/43200)));
+    auto c = evaluator.Rescale(evaluator.MultConst(ct8, evaluator.EncodeConst(1.0/40320)));
 
     auto result = evaluator.Add(evaluator.Add(a, b), c);
 
@@ -56,5 +56,13 @@ inline void ExpTest(CKKSParams& params, RNG& rng) {
     auto m1 = decryptor.Decrypt(result);
     auto z1 = encoder.Decode(m1);
 
+    ComplexVec diff(params.N/2);
+    for(int i = 0; i < z.size(); i++) {
+        const Complex expected = std::exp(z[i]);
+        diff[i] = z1[i] - expected;
+    }
+    const double precision_bits = -std::log2(InfNorm(diff));
+
+    std::cout << "Exp Test Precision Bits: " << precision_bits << '\n';
     std::cout << "Exp Test Elapsed Time: " << total_duration.count() << "ms, Amortized Time: " << (total_duration.count()*2/params.N) << "ms\n";
 }
