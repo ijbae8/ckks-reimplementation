@@ -1,5 +1,11 @@
 #include "evaluator.hpp"
 
+#include "NTL/RR.h"
+
+namespace NTL {
+    class RR;
+}
+
 Evaluator::Evaluator(CKKSParams &params, const PolyPair &eval_key)
     : params_(params), eval_key_(eval_key), ring_utils_(params) {}
 
@@ -41,10 +47,34 @@ Ciphertext Evaluator::Mult(const Ciphertext &a, const Ciphertext &b) const {
     return {{first, second}, level};
 }
 
+Poly Evaluator::EncodeConst(const double r) const {
+    Poly m;
+    const NTL::ZZ coeff = NTL::RoundToZZ(NTL::conv<NTL::RR>(params_.p) * NTL::conv<NTL::RR>(r));
+    NTL::SetCoeff(m, 0, coeff);
+    return m;
+}
+
+Ciphertext Evaluator::AddConst(const Ciphertext &a, const Poly &b) const {
+    const int log_ql = params_.log_q0 + a.level * params_.log_p;
+    Poly first = ring_utils_.Add(a.content.first, b, log_ql);
+    return {{first, a.content.second}, a.level};
+}
+
+Ciphertext Evaluator::MultConst(const Ciphertext &a, const Poly &b) const {
+    const int log_ql = params_.log_q0 + a.level * params_.log_p;
+    Poly first = ring_utils_.Mult(a.content.first, b, log_ql);
+    Poly second = ring_utils_.Mult(a.content.second, b, log_ql);
+    return {{first, second}, a.level};
+}
+
 Ciphertext Evaluator::Rescale(const Ciphertext &a, const int level) const {
     const int level0 = a.level;
-    if (level0 < level) throw std::invalid_argument("increasing level");
-    if (level < 0) throw std::invalid_argument("negative level");
+    if (level0 < level) {
+        throw std::invalid_argument("increasing level");
+    }
+    if (level < 0) {
+        throw std::invalid_argument("negative level");
+    }
     const NTL::ZZ denom = NTL::power2_ZZ(params_.log_p * (level0 - level));
     const NTL::ZZ denom_half = denom / 2;
     Poly first, second;

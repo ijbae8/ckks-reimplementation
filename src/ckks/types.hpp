@@ -2,9 +2,9 @@
 
 #include <NTL/ZZX.h>
 #include <complex>
+#include <random>
 #include <utility>
 #include <vector>
-#include <random>
 
 using Complex = std::complex<double>;
 using ComplexVec = std::vector<Complex>;

@@ -24,7 +24,8 @@ add_library(ckks STATIC ${CKKS_SOURCES})
 target_include_directories(ckks PUBLIC "${CMAKE_SOURCE_DIR}/src/ckks")
 target_link_libraries(ckks PUBLIC ntl)
 
-add_executable(main src/main.cpp)
+add_executable(main src/main.cpp src/tests/power_2_test.hpp
+        src/tests/exp_test.hpp
+        src/tests/utils.hpp)
 
 target_link_libraries(main PRIVATE ckks)
-add_executable(tests src/tests/power_2_test.cpp src/tests/power_2_test.hpp)
