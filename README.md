@@ -13,5 +13,5 @@ Tests run match performance results from the paper
     - 12.51 bit precision
     - total 485ms, 0.119ms/slot (paper: 0.16ms)
 
- - $N=8192$, scale $\log p = 30$, base modulus $\log q = 35$, auxillary modulus $\log P = 155$, intial ciphertext level $L = 4$
+ - $N=8192$, scale $\log p = 30$, base modulus $\log q = 35$, auxiliary modulus $\log P = 155$, intial ciphertext level $L = 4$
  - single thread on 2.2GHz processor.
